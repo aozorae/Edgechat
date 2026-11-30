@@ -1,13 +1,9 @@
 <div align="center">
   <img src="Edgechat.jpg" alt="EdgeChat" width="640" />
 
-  <p>
-    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="aozorae%2FEdgechat | Trendshift" width="250" height="55"/></a>
-  </p>
-
-  <h3>Your own chat space, without starting by maintaining a server.</h3>
-  <p>Open-source, self-hosted team chat running on Cloudflare</p>
-  <p>Real-time group chats and DMs · Two-way Telegram bridging · Voice and files · Server-side encryption for messages and attachments</p>
+  <h2>The Cloudflare chat room that’s “way ahead”</h2>
+  <p>Open source and self-hosted. Run your own chat space without maintaining a server.</p>
+  <p>Real-time group chats and DMs · Two-way Telegram bridging · Voice and files · Encrypted message and attachment storage</p>
 
   <p>
     <img src="https://img.shields.io/github/license/aozorae/Edgechat?style=flat-square&color=blue" alt="license" />
@@ -24,6 +20,10 @@
     <a href="https://edgechat-demo.wcjxxgaq.workers.dev">Live Demo</a> ·
     <a href="https://echat.azora.top/">Documentation</a> ·
     <a href="https://t.me/EdgeChatlounge">Telegram Community</a>
+  </p>
+
+  <p>
+    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="aozorae%2FEdgechat | Trendshift" width="250" height="55" /></a>
   </p>
 </div>
 
@@ -134,14 +134,15 @@ This suits teams and communities that already have Telegram groups but also need
 
 ## Privacy and Encryption
 
-EdgeChat uses AES-256-GCM server-side encryption at rest for **newly written message bodies and newly uploaded attachments**. Historical plaintext data remains unchanged; reads support both new and old data, and deployment or background jobs do not perform a bulk encryption backfill.
+EdgeChat is for people who deploy and run their own chat rooms. **You control the site, chat data, and encryption keys** in your own account, without relying on the EdgeChat project to host your messages. You decide whom to invite, which conversations members can access, and how to manage and audit your instance.
 
-The admin console does not provide an entry point for viewing group or direct-message bodies, but administrators can still view aggregate statistics such as message counts.
+- **Encrypt new messages and attachments before storage**: New message bodies and uploads are encrypted with AES-256-GCM. The Worker encrypts message bodies; when browser direct uploads are enabled, the browser encrypts attachments before uploading them.
+- **Manage server-side keys separately**: Keys are stored in your Worker Secrets. A database or storage copy alone cannot reveal encrypted content without the corresponding keys. GitHub Actions configures the server-side keys automatically, and incremental rotation preserves access to older ciphertext.
+- **Manage and audit your own instance**: Control access with invitations, user groups, and conversation permissions. The admin console lets you manage members and see operational statistics. Operators with the appropriate server-side access can audit instance data, including accessing chat content when needed; the default admin console does not provide a message-body viewer or search tool.
+
+This is application-layer encryption at rest, not end-to-end encryption. Metadata such as accounts, conversation relationships, timestamps, and filenames is outside its scope. Existing plaintext is not automatically encrypted.
 
 > [!NOTE]
-> **This is server-side encryption, not end-to-end encryption.**
-> The Worker decrypts content after checking session permissions. The Cloudflare runtime and the party holding the keys must still be trusted. The absence of a message-viewing entry point in the admin console does not mean that the deployer is technically unable to access the content.
->
 > Group bridging still synchronizes full messages to Telegram. Private alerts send only the first 8 Unicode characters and a conversation link without login credentials; attachment names stay hidden. Previews remain plaintext, short messages may appear in full, and previously sent full-text copies are not recalled. EdgeChat storage remains encrypted. Disconnect the bot to disable both notifications and DM sending.
 
 <details>

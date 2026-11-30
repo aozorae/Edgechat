@@ -1,13 +1,9 @@
 <div align="center">
   <img src="Edgechat.jpg" alt="EdgeChat" width="640" />
 
-  <p>
-    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="aozorae%2FEdgechat | Trendshift" width="250" height="55"/></a>
-  </p>
-
-  <h3>遥遥领先的cloudflare聊天系统</h3>
-  <p>基于 Cloudflare 的开源自部署团队聊天系统</p>
-  <p>实时群聊与私信 · Telegram 双向桥接 · 语音与文件 · 消息与附件服务端加密</p>
+  <h2>“遥遥领先”的Cloudflare聊天室</h2>
+  <p>开源自部署，搭建自己的聊天空间，不必维护服务器。</p>
+  <p>实时群聊与私信 · Telegram 双向桥接 · 语音与文件 · 消息与附件加密存储</p>
 
   <p>
     <img src="https://img.shields.io/github/license/aozorae/Edgechat?style=flat-square&color=blue" alt="license" />
@@ -24,6 +20,10 @@
     <a href="https://edgechat-demo.wcjxxgaq.workers.dev">在线演示</a> ·
     <a href="https://echat.azora.top/">项目文档</a> ·
     <a href="https://t.me/EdgeChatlounge">Telegram 社区</a>
+  </p>
+
+  <p>
+    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="aozorae%2FEdgechat | Trendshift" width="250" height="55" /></a>
   </p>
 </div>
 
@@ -82,11 +82,11 @@
   <tr>
     <td width="50%" valign="top">
       <b>🔐 消息与附件加密</b><br />
-      新消息正文和新上传附件使用 AES-256-GCM 服务端加密，密钥版本化管理，支持一键增量轮换，旧密文不受影响。
+      新消息正文和新上传附件使用 AES-256-GCM 加密存储；服务端密钥按版本管理，支持一键增量轮换，旧密文仍可读取。
     </td>
     <td width="50%" valign="top">
-      <b>🙈 后台不看正文</b><br />
-      管理员后台不提供任何消息正文的搜索或会话查看入口，只展示消息数量等聚合统计，把隐私边界做进产品里。
+      <b>数据与密钥自主掌控</b><br />
+      应用、数据库、文件存储与加密密钥均在你自己的 Cloudflare 账户中，无需把团队聊天托管到项目作者的服务器。
     </td>
   </tr>
   <tr>
@@ -134,14 +134,15 @@
 
 ## 隐私与加密
 
-EdgeChat 对**新写入的消息正文和新上传的附件**使用 AES-256-GCM 服务端静态加密。历史明文数据保持原状，读取时兼容新旧数据，不会在部署或后台任务中批量回填加密。
+EdgeChat 面向自己搭建和运营聊天室的部署者。**站点、聊天数据与加密密钥由你控制**，无需把消息交给 EdgeChat 项目方托管。由你决定邀请谁、成员能访问哪些会话，以及如何管理和审计自己的实例。
 
-管理员后台不提供群组或私信消息正文的查看入口，仍可查看消息数量等聚合统计。
+- **新消息与附件加密存储**：新消息正文和新上传的附件使用 AES-256-GCM 加密后存储。消息正文由 Worker 加密；启用浏览器直传时，附件在浏览器内加密后再上传。
+- **服务端密钥单独管理**：密钥保存在你的 Worker Secrets 中。仅有数据库或存储副本，没有对应密钥，就无法还原已加密的内容。GitHub Actions 自动配置服务端密钥，增量轮换后仍可读取旧密文。
+- **管理和审计自己的实例**：你可以通过邀请、用户组和会话权限控制访问，并通过后台管理成员、查看运营统计。拥有相应服务端权限的部署者可以审计实例内的数据，包括在需要时访问聊天内容；默认管理后台没有消息正文的查看或搜索入口。
+
+这是应用层的存储加密，不是端到端加密。账号、会话关系、时间和文件名等元数据不在上述加密范围内，历史明文不会自动补加密。
 
 > [!NOTE]
-> **这是服务端加密，不是端到端加密。**
-> Worker 在通过会话权限校验后解密内容，Cloudflare 运行环境和掌握密钥的部署方仍需要被信任。后台没有消息查看入口，不代表部署者在技术上无法访问内容。
->
 > Telegram 群组桥接仍将完整消息同步到 Telegram；私人通知仅发送正文前 8 个 Unicode 字符及无登录凭据的会话链接，附件不显示名称。短预览仍是明文，短消息可能完整显示，已发送的旧全文副本不会自动撤回；站内仍采用服务端加密存储。私人通知可单独关闭，解绑可同时停止通知与 Bot 私聊发送。
 
 <details>
