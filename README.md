@@ -190,6 +190,8 @@ GitHub Actions 会管理服务端加密 Worker Secrets。首次部署时，如�
 
 **首次登录：没有默认管理员密码，建表 SQL 不会创建账号，也不开放公开注册。** Actions 部署请配置 `EDGECHAT_ADMIN_USERNAME` / `EDGECHAT_ADMIN_PASSWORD` Repository Secrets；手动部署请生成并执行管理员初始化 SQL。完整命令及漏配处理见[首次管理员初始化](docs/admin-bootstrap.md)。管理员登录后可创建用户或注册邀请。
 
+**Cloudflare 日志计费**：Worker 默认关闭持久化日志、追踪、Issues 和 Workers Logpush。已有手动部署、R2 桶日志及实时排障见[日志与计费说明](docs/observability.md)。
+
 ### GitHub Actions 自动部署
 
 管理员忘记密码时，更新仓库的 `EDGECHAT_ADMIN_PASSWORD` Secret 并重新运行 `00 Deploy Worker` 即可恢复。每次部署以该 Secret 为准；密码改变会使旧会话失效，同密码不影响会话，不会自动提权或解封。详见[管理员初始化与密码恢复](docs/admin-bootstrap.md)。

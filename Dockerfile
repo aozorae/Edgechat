@@ -1,11 +1,10 @@
-FROM node:20
+FROM node:24
 
 WORKDIR /app
 
-RUN npm install -g wrangler
-
 COPY package*.json ./
 RUN npm ci --ignore-scripts
+ENV PATH="/app/node_modules/.bin:${PATH}"
 
 COPY . .
 RUN npm run build

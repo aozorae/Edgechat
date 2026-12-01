@@ -190,6 +190,8 @@ Native R2 remains the default with unchanged setup. A single optional Secret ena
 
 **First login: there is no default administrator password or public sign-up; the schema SQL does not create accounts.** For Actions, configure `EDGECHAT_ADMIN_USERNAME` / `EDGECHAT_ADMIN_PASSWORD` Repository Secrets. For manual deployment, generate and apply the administrator SQL. See [first administrator setup](docs/admin-bootstrap.md#english) for commands and missing-credential recovery. Administrators can then create users or registration invitations.
 
+The deployment template disables persisted Worker logs, traces, Issues, and Workers Logpush by default. See [logging and billing](docs/observability.md#logging-and-billing) for manual upgrades, bucket settings, and live debugging.
+
 ### Automatic Deployment with GitHub Actions
 
 Forgot the administrator password? Update the repository's `EDGECHAT_ADMIN_PASSWORD` Secret and rerun `00 Deploy Worker`. Every deployment uses that Secret: a changed password invalidates old sessions, while an unchanged password preserves them. It never promotes or unbans accounts. See [administrator setup and recovery](docs/admin-bootstrap.md#english).

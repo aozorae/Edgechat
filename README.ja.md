@@ -181,6 +181,8 @@ GitHub Actions はサーバーサイド暗号化の Worker Secrets を管理し�
 
 **初回ログイン：管理者の既定パスワードと公開登録はありません。schema SQL はアカウントを作成しません。** Actions では `EDGECHAT_ADMIN_USERNAME` / `EDGECHAT_ADMIN_PASSWORD` を Repository Secrets に設定し、手動デプロイでは管理者初期化 SQL を生成して実行してください。[初回管理者設定](docs/admin-bootstrap.md#english)にコマンドと設定漏れの対応を記載しています。ログイン後、管理者がユーザーや登録招待を作成します。
 
+デプロイテンプレートでは、Worker のログ保存、トレース、Issues、Workers Logpush を既定で無効にしています。手動更新、R2 バケット設定、リアルタイムの調査手順は[ログと課金の説明（英語）](docs/observability.md#logging-and-billing)を参照してください。
+
 ### GitHub Actions による自動デプロイ
 
 管理者パスワードを忘れた場合は、リポジトリの `EDGECHAT_ADMIN_PASSWORD` Secret を更新して `00 Deploy Worker` を再実行してください。毎回のデプロイでは Secret の値が優先され、変更時のみ旧セッションが無効になります。同じパスワードならセッションは維持され、権限昇格や凍結解除は行いません。[設定と復旧](docs/admin-bootstrap.md#english)を参照してください。
