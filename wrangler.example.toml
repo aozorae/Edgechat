@@ -3,6 +3,22 @@ name = "cfchat"
 main = "worker/src/index.js"
 compatibility_date = "2026-04-05"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+logpush = false
+
+# 默认关闭持久化遥测，避免常规流量消耗账户共享的 Observability 额度。
+[observability]
+enabled = false
+redact_query_string = true
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+
+[observability.traces]
+enabled = false
+
+[observability.issues]
+enabled = false
 
 [build]
 command = "npm run schema:generate"

@@ -20,6 +20,19 @@ test("部署入口保留可随 Fork 继承的排序前缀和手动运行入口",
 	assert.match(workflow, /^  workflow_dispatch:$/m);
 });
 
+test("部署工作流继承默认关闭计费遥测的 Worker 配置", () => {
+	const template = readFileSync(
+		new URL("../wrangler.example.toml", import.meta.url),
+		"utf8",
+	).replaceAll("\r\n", "\n");
+	assert.match(getStep("Generate wrangler config for CI"), /cp wrangler\.example\.toml wrangler\.ci\.toml/);
+	assert.match(template.split("\n[")[0], /^logpush = false$/m);
+	assert.match(template, /^\[observability\]\nenabled = false\nredact_query_string = true$/m);
+	assert.match(template, /^\[observability\.logs\]\nenabled = false\ninvocation_logs = false$/m);
+	assert.match(template, /^\[observability\.traces\]\nenabled = false$/m);
+	assert.match(template, /^\[observability\.issues\]\nenabled = false$/m);
+});
+
 test("Cloudflare 生产凭据只注入实际调用 Cloudflare 的步骤", () => {
 	const deployJobStart = workflow.indexOf("  deploy:\n");
 	const stepsStart = workflow.indexOf("    steps:\n", deployJobStart);
