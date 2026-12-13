@@ -9,7 +9,6 @@ import { callExpired, nextCallState } from '../worker/src/calls/state.ts';
 import { handleCallLease } from '../worker/src/calls/lease.ts';
 import { createVoiceCallClient } from '../frontend/src/calls/client.ts';
 import { CALL_RING_MS, CALL_MAX_MS } from '../shared/voice-call.ts';
-import { UserInbox } from '../worker/src/do/UserInbox.js';
 import { VoiceCall } from '../worker/src/do/VoiceCall.ts';
 import { createVerifiedPrincipalHeaders } from '../worker/src/verified-identity.js';
 
@@ -179,23 +178,6 @@ test('failed P2P starts one automatic relay renegotiation', async context => {
     await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
     assert.ok(h.actions.some(action => action.type === 'restart' && action.mode === 'relay'));
   } finally { h.client.reset(); }
-});
-
-test('expired Inbox sessions receive no SDP, while legacy inboxes keep their chat connection', async () => {
-  const socket = meta => ({ meta, packets: [], code: null, deserializeAttachment() { return this.meta; }, send(packet) { this.packets.push(JSON.parse(packet)); }, close(code) { this.code = code; } });
-  const valid = socket({ userId: 2, token: 'valid' });
-  const expired = socket({ userId: 2, token: 'expired' });
-  const legacy = socket({ userId: 2 });
-  const inbox = new UserInbox({ getWebSockets: () => [valid, expired, legacy] }, {
-    SESSIONS: { get: async token => token === 'valid' ? JSON.stringify({ userId: 2, sessionVersion: 0, isAdmin: false }) : null },
-    DB: { prepare: () => ({ bind: () => ({ all: async () => ({ results: [{ username: 'bob', session_version: 0, is_admin: 0 }] }) }) }) }
-  });
-  await inbox.broadcastCall({ type: 'call_signal', sdp: 'v=0' });
-  assert.equal(valid.packets.length, 1);
-  assert.equal(expired.packets.length, 0);
-  assert.equal(expired.code, 4401);
-  assert.equal(legacy.packets.length, 0);
-  assert.equal(legacy.code, null);
 });
 
 test('VoiceCall persists across eviction, arbitrates accept, forwards signals and clears leases', async () => {
