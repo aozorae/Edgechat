@@ -1,7 +1,9 @@
 import bridge from './instance-bridge/zh-TW.js';
 import rbac from './rbac/zh-TW.js';
 import verification from './login-verification/zh-TW.js';
+import muse from './muse/zh-TW.js';
 export default {
+  ...muse,
   ...verification,
   'maintenance.telegramNotifications': 'TelegramNotifications DO',
   'maintenance.method.telegramNotifications': 'TELEGRAM_NOTIFICATIONS binding + 內部 health 請求',

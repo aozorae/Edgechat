@@ -2,13 +2,14 @@ import { isGroupChannelKind } from "../../../shared/group-channel.ts";
 import { getMessageById } from "../data/messages.js";
 import { submitExternalRoomMessage, sendMuseStatus } from "../do-bridge.js";
 import { isLocalBridgeMessage } from "./bridge-policy.ts";
+import { hasMuseBinding, readMuseAccess } from "../data/muse-access.ts";
 
 const positive = n => Number.isSafeInteger(n) && n > 0;
 
-function allowed(env, roomId) {
-  return env.MUSE && typeof env.EDGECHAT_INSTANCE === "string" &&
-    /^[a-z0-9_-]{1,64}$/.test(env.EDGECHAT_INSTANCE) && positive(roomId) &&
-    typeof env.MUSE_ROOMS === "string" && env.MUSE_ROOMS.split(",").some(id => id.trim() === String(roomId));
+async function allowed(env, roomId) {
+  if (!hasMuseBinding(env) || !positive(roomId)) return false;
+  const access = await readMuseAccess(env);
+  return access.enabled && access.roomIds.includes(roomId);
 }
 
 function question(message) {
@@ -19,9 +20,10 @@ function question(message) {
 
 // Called only after a new message has been committed and broadcast.
 export async function dispatchMuse(env, room, message, broadcast) {
-  if (!allowed(env, room.id) || !isGroupChannelKind(room.kind) || !positive(message.id)) return;
+  if (!isGroupChannelKind(room.kind) || !positive(message.id)) return;
   const text = question(message);
-  if (!text) return;
+  // 普通聊天不读取 D1。领取和回传另行核验，避免暂停后仍能投递。
+  if (!text || !await allowed(env, room.id)) return;
   const input = { instance: env.EDGECHAT_INSTANCE, roomId: room.id, messageId: message.id,
     senderId: message.sender.id, text };
   let status = "failed";
@@ -41,7 +43,7 @@ export async function dispatchMuse(env, room, message, broadcast) {
 // The peer supplies no sender identity, permissions, room kind or reply recipient.
 export async function deliverMuse(env, input, stage) {
   const { instance, roomId, messageId, text } = input ?? {};
-  if (!allowed(env, roomId) || instance !== env.EDGECHAT_INSTANCE || !positive(messageId) ||
+  if (instance !== env.EDGECHAT_INSTANCE || !positive(messageId) || !await allowed(env, roomId) ||
       (stage === "done" && (typeof text !== "string" || !text.trim() || text.length > 32000))) {
     return { ok: false, canceled: true };
   }

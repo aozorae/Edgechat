@@ -24,6 +24,8 @@ export const ADMIN_POLICIES = [
   policy('site.read', 'GET', 'site-settings', ['site.read']),
   policy('site.update', 'PATCH', 'site-settings', ['site.appearance.update'], { fields: ['siteName', 'siteIconUrl', 'colorTheme'], audit: true }),
   policy('telegram.read', 'GET', 'telegram', ['telegram.read']),
+  policy('muse.read', 'GET', 'muse', [], { superOnly: true }),
+  policy('muse.update', 'PUT', 'muse', [], { superOnly: true, fields: ['enabled', 'roomIds'], audit: true }),
   policy('telegram.config', 'PUT', 'telegram/config', [], { superOnly: true, fields: ['botToken'], audit: true }),
   policy('telegram.create', 'POST', 'telegram/mappings', ['telegram.mappings.manage'], { scope: 'group', fields: ['channelId', 'telegramChatId'], audit: true }),
   policy('telegram.update', 'PATCH', 'telegram/mappings/([1-9]\\d*)', ['telegram.mappings.manage'], { scope: 'telegram', fields: ['enabled'], audit: true }),

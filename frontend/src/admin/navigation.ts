@@ -1,4 +1,4 @@
-import { Database, Gauge, Ghost, Link2, MessagesSquare, Palette, Send, ShieldCheck, UserPlus, Users, Wrench } from '@lucide/vue';
+import { Bot, Database, Gauge, Ghost, Link2, MessagesSquare, Palette, Send, ShieldCheck, UserPlus, Users, Wrench } from '@lucide/vue';
 
 interface NavigationItem {
   id: string;
@@ -49,6 +49,7 @@ export const adminNavigation: NavigationSection[] = [
     items: [
       { id: 'login-verification', labelKey: 'verification.title', descriptionKey: 'verification.description', to: '/admin/login-verification', icon: ShieldCheck },
       { id: 'telegram', labelKey: 'admin.nav.telegram', descriptionKey: 'admin.nav.telegramDescription', to: '/admin/telegram', icon: Send },
+      { id: 'muse', labelKey: 'muse.title', descriptionKey: 'muse.description', to: '/admin/muse', icon: Bot },
       { id: 'instance-bridge', labelKey: 'bridge.title', descriptionKey: 'bridge.description', to: '/admin/instance-bridge', icon: Link2 }
     ]
   },

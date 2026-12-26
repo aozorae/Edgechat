@@ -84,6 +84,12 @@ const router = createRouter({
           meta: { admin: true, adminTitleKey: 'admin.nav.telegram', adminIcon: 'telegram', transition: 'page' }
         },
         {
+          path: 'muse',
+          name: 'admin-muse',
+          component: () => import('./pages/AdminMusePage.vue'),
+          meta: { admin: true, adminTitleKey: 'muse.title', adminIcon: 'muse', transition: 'page' }
+        },
+        {
           path: 'instance-bridge',
           name: 'admin-instance-bridge',
           component: () => import('./pages/AdminInstanceBridgePage.vue'),

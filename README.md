@@ -113,7 +113,7 @@
 
 ## Muse 群聊助手
 
-在指定群聊发送 `@Muse 你好`，助手会在原消息下显示处理状态，并引用提问作答。通过 Cloudflare 服务绑定连接 Muse Relay，无需 Telegram Bot，默认关闭。[查看接入步骤和数据范围](docs/muse.md)
+在指定群聊发送 `@Muse 你好`，助手会在原消息下显示处理状态，并引用提问作答。通过 Cloudflare 服务绑定连接 Muse Relay，无需 Telegram Bot。超级管理员可在「管理后台 → 集成 → Muse 群聊助手」按群名授权、暂停和查看助手状态，保存后立即生效。[查看接入步骤和数据范围](docs/muse.md)
 
 ## Telegram 双向桥接
 

@@ -3,7 +3,9 @@ import bridge from './instance-bridge/en-US.js';
 
 import rbac from './rbac/en-US.js';
 import verification from './login-verification/en-US.js';
+import muse from './muse/en-US.js';
 export default {
+  ...muse,
   ...verification,
   ...rbac,
   'call.limit': 'The one-hour call limit was reached. Please call again.',

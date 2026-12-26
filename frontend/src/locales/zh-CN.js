@@ -3,7 +3,9 @@ import bridge from './instance-bridge/zh-CN.js';
 
 import rbac from './rbac/zh-CN.js';
 import verification from './login-verification/zh-CN.js';
+import muse from './muse/zh-CN.js';
 export default {
+  ...muse,
   ...verification,
   ...rbac,
   'call.limit': '本次通话已达到 1 小时上限，请重新呼叫。',

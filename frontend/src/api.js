@@ -61,6 +61,10 @@ async function request(path, options = {}) {
 export default {
   loginVerification() { return request('/auth/verification'); },
   adminLoginVerification() { return request('/admin/login-verification'); },
+  adminMuse() { return request('/admin/muse'); },
+  saveAdminMuse(body) {
+    return request('/admin/muse', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body });
+  },
   saveAdminLoginVerification(body) {
     return request('/admin/login-verification', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body });
   },

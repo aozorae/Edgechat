@@ -32,6 +32,7 @@ command = "npm run schema:generate"
 [vars]
 # EDGECHAT_INSTANCE = "community"
 # MUSE_ROOMS = "1,2"
+# MUSE_PANEL_URL = "https://relay.example.com"
 ADMIN_USERNAMES = "admin"
 MESSAGE_RETENTION_DAYS = "30"
 SOFT_DELETE_RETENTION_DAYS = "60"
