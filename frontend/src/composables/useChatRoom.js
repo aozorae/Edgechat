@@ -26,7 +26,24 @@ export function useChatRoom({
 }) {
 	const messages = ref([]);
 	const outbox = createMessageOutbox();
-	const visibleMessages = computed(() => [...messages.value,
+	const museStates = ref(new Map());
+	const museTimers = new Map();
+	function clearMuse(id) {
+		clearTimeout(museTimers.get(id));
+		museTimers.delete(id);
+		museStates.value.delete(id);
+	}
+	function updateMuse({ messageId, status }) {
+		if (!["queued", "working", "failed"].includes(status) ||
+			!messages.value.some(m => m.id === messageId) ||
+			messages.value.some(m => m.source === "muse" && m.replyToMessageId === messageId)) return;
+		if (museStates.value.get(messageId) === "working" && status !== "working") return;
+		clearMuse(messageId);
+		museStates.value.set(messageId, status);
+		museTimers.set(messageId, setTimeout(() => clearMuse(messageId), status === "failed" ? 15000 : 300000));
+	}
+	const visibleMessages = computed(() => [...messages.value.map(message => museStates.value.has(message.id)
+		? { ...message, museStatus: museStates.value.get(message.id) } : message),
 		...outbox.entries.value.filter(entry => entry.roomKey === roomKey()).map(entry => entry.message)]);
 	const pinnedMessage = ref(null);
 	const highlightedMessageId = ref(null);
@@ -59,6 +76,7 @@ export function useChatRoom({
 	}
 
 	function clearRoomState() {
+		for (const id of museTimers.keys()) clearMuse(id);
 		invalidateReads();
 		messages.value = [];
 		pinnedMessage.value = null;
@@ -198,6 +216,8 @@ export function useChatRoom({
 	}
 
 	function applyMessageEvent(payload) {
+		if (payload.type === "message" && payload.message?.source === "muse") clearMuse(payload.message.replyToMessageId);
+		if (payload.type === "message_deleted") clearMuse(payload.messageId);
 		if (payload.type === "message" && payload.message) {
 			outbox.confirm(roomKey(), [payload.message]);
 			messages.value = mergeMessages(messages.value, [payload.message]);
@@ -256,6 +276,7 @@ export function useChatRoom({
 			if (connection?.key !== roomKey()) {
 				return;
 			}
+			if (payload.type === "muse_status") updateMuse(payload);
 			if (["message", "message_deleted", "message_pinned", "message_unpinned"].includes(payload.type)) {
 				for (const read of historyReads) read.events.push(payload);
 				applyMessageEvent(payload);

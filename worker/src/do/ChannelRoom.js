@@ -1,3 +1,4 @@
+import { dispatchMuse } from '../integrations/muse.js';
 import {
   MessageSubmissionError,
   submitRoomMessageIdempotent
@@ -157,6 +158,7 @@ export class ChannelRoom {
           message,
           replyToSenderId
         }),
+        dispatchMuse(this.env, room, message, packet => this.broadcast(packet)),
         forwardEdgeChatMessageToTelegram(this.env, { room, message }),
         wakeForMessage(this.env, room, message)
       ])
@@ -273,6 +275,13 @@ export class ChannelRoom {
     const health = durableObjectHealth(request, 'ChannelRoom');
     if (health) return health;
     const url = new URL(request.url);
+
+    if (url.pathname === '/muse-status' && request.method === 'POST') {
+      if (!isVerifiedInternalRequest(request)) return new Response(null, { status: 401 });
+      const { messageId } = await request.json();
+      await this.broadcast(JSON.stringify({ type: 'muse_status', messageId, status: 'working' }));
+      return new Response(null, { status: 204 });
+    }
 
     if (url.pathname === '/external-message' && request.method === 'POST') {
       return this.receiveExternalMessage(request);

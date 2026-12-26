@@ -111,6 +111,10 @@
   </tr>
 </table>
 
+## Muse 群聊助手
+
+在指定群聊发送 `@Muse 你好`，助手会在原消息下显示处理状态，并引用提问作答。通过 Cloudflare 服务绑定连接 Muse Relay，无需 Telegram Bot，默认关闭。[查看接入步骤和数据范围](docs/muse.md)
+
 ## Telegram 双向桥接
 
 > `2.8.0` 起，Telegram 与实例桥接均只转发本站账号原创消息；来自另一条桥的消息不会继续跨桥扩散。

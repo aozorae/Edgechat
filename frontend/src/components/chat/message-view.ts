@@ -30,6 +30,7 @@ export type MessageView = {
 	clientMessageId?: string;
 	sendStatus?: "pending" | "failed";
 	sendError?: string;
+	museStatus?: "queued" | "working" | "failed";
 	content?: string;
 	createdAt?: string;
 	mentions?: MessageMention[];

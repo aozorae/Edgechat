@@ -74,6 +74,7 @@ const time = computed(() => props.msg.createdAt ? formatTime(props.msg.createdAt
 				</template>
 			</div>
 			<span v-else class="message-time">{{ time }}</span>
+			<div v-if="msg.museStatus" class="muse-status" role="status">{{ t('chat.muse.' + msg.museStatus) }}</div>
 		</div>
 	</article>
 </template>
@@ -142,6 +143,7 @@ const time = computed(() => props.msg.createdAt ? formatTime(props.msg.createdAt
   overflow-wrap: anywhere;
   min-width: 0;
 }
+.muse-status { margin-top: 4px; padding-right: 60px; font-size: 12px; opacity: .8; }
 .message-time {
   position: absolute;
   right: 8px;

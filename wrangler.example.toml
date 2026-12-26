@@ -1,6 +1,6 @@
 # Legacy Worker service name kept to avoid creating a new production Worker during rename cleanup.
 name = "cfchat"
-main = "worker/src/index.js"
+main = "worker/src/worker.js"
 compatibility_date = "2026-04-05"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 logpush = false
@@ -23,7 +23,15 @@ enabled = false
 [build]
 command = "npm run schema:generate"
 
+# 可选。先按 docs/muse.md 部署 Relay，再同时启用服务绑定和下面两项变量。
+# [[services]]
+# binding = "MUSE"
+# service = "muse-relay"
+# entrypoint = "EdgeChatGateway"
+
 [vars]
+# EDGECHAT_INSTANCE = "community"
+# MUSE_ROOMS = "1,2"
 ADMIN_USERNAMES = "admin"
 MESSAGE_RETENTION_DAYS = "30"
 SOFT_DELETE_RETENTION_DAYS = "60"

@@ -101,3 +101,13 @@ export async function submitExternalRoomMessage(env, payload) {
 		},
 	);
 }
+
+export function sendMuseStatus(env, room, messageId) {
+  return getChannelRoomStub(env, room.kind, room.id).fetch(
+    `${INTERNAL_ORIGIN}/muse-status`, {
+      method: "POST",
+      headers: createInternalHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ messageId }),
+    },
+  );
+}

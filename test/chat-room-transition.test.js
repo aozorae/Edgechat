@@ -169,3 +169,31 @@ test("网页发送回复字段，并在原消息删除后保留已删除引用�
 		id: 12, sender: { id: 7, kind: "local" }, clientMessageId: sockets[0].sentFrames.at(-1).clientMessageId,
 	} });
 });
+
+test("Muse 状态只显示在原消息上，迟到的队列通知不能覆盖处理状态或已完成回复", async () => {
+	let socket;
+	const room = useChatRoom({
+		activeRoom: ref({ id: 1, kind: "public" }), session: ref({ userId: 7 }), error: ref(""),
+		roomApi: {
+			async getMessages() { return { messages: [{ id: 10, sender: { id: 7, kind: "local" } }] }; },
+			async markRoomRead() {},
+		},
+		openRoomConnection(params) {
+			socket = createSocket(params, params);
+			params.onStatus({ status: "open", socket });
+			return socket;
+		},
+	});
+	await room.activateRoom();
+	const status = value => socket.emitMessage({ type: "muse_status", messageId: 10, status: value });
+	status("queued");
+	assert.equal(room.messages.value[0].museStatus, "queued");
+	status("working");
+	status("queued");
+	assert.equal(room.messages.value[0].museStatus, "working");
+	socket.emitMessage({ type: "message", message: {
+		id: 11, source: "muse", replyToMessageId: 10, sender: { kind: "external", id: "muse" },
+	} });
+	status("working");
+	assert.equal(room.messages.value[0].museStatus, undefined);
+});

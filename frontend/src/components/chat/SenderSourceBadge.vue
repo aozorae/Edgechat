@@ -14,6 +14,7 @@ defineProps({
   <span v-if="source === 'telegram'" class="sender-source-badge" title="Telegram" :aria-label="t('telegram.source')">
     TG
   </span>
+  <span v-else-if="source === 'muse'" class="sender-source-badge" title="Muse">BOT</span>
   <span v-else-if="source === 'instance-bridge'" class="sender-instance-badge" :title="instance">
     EdgeChat · {{ instance.replace(/^https:\/\//, '') }}
   </span>
