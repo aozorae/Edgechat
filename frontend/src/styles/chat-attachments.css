@@ -89,7 +89,7 @@
 
 .voice-message__name {
   overflow: hidden;
-  color: var(--chat-ink, #111b21);
+  color: var(--night-ink, #111b21);
   font-size: 12px;
   font-weight: 600;
   text-overflow: ellipsis;

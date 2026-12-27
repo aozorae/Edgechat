@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import {
   normalizeAppearancePreference,
   resolveAppearance
@@ -43,6 +44,9 @@ test('夜间配色：黑底分层，正文与强调色保持至少 4.5:1 对比�
     ['--chat-ink', '--chat-canvas'],
     ['--chat-muted', '--chat-canvas'],
     ['--chat-ink', '--chat-outgoing'],
+    ['--chat-ink', '--chat-selected'],
+    ['--chat-muted', '--chat-selected'],
+    ['--chat-danger', '--chat-selected'],
     ['--site-on-action', '--site-action-solid'],
     ['--admin-text', '--admin-panel'],
     ['--admin-muted', '--admin-panel']
@@ -56,10 +60,31 @@ test('夜间覆盖范围与站点预设同等：site/auth/chat/admin 变量齐�
   assert.match(css, /color-scheme:\s*dark/);
 });
 
-test('首屏防闪烁与设置入口已接线', () => {
+test('首屏和应用使用相同外观，包括禁用本地存储的浏览器', () => {
   const html = readFileSync(new URL('../frontend/index.html', import.meta.url), 'utf8');
-  assert.match(html, /edgechat\.appearance/);
-  assert.match(html, /prefers-color-scheme: dark/);
+  const script = html.match(/<script>([\s\S]*?edgechat\.appearance[\s\S]*?)<\/script>/)[1];
+  // 执行真实内联脚本，避免两处各自解析偏好时首屏和挂载后的颜色不一致。
+  for (const stored of [null, 'invalid', 'auto', 'light', 'dark', undefined]) {
+    for (const matches of [false, true]) {
+      const root = { dataset: {}, style: {} };
+      const meta = { content: '#fefdf8' };
+      runInNewContext(script, {
+        document: { documentElement: root, querySelector: () => meta },
+        localStorage: { getItem(key) {
+          if (stored === undefined) throw new Error('Storage disabled');
+          return key === 'edgechat.appearance' ? stored : null;
+        } },
+        matchMedia: query => ({ matches: query === '(prefers-color-scheme: dark)' && matches })
+      });
+      const expected = resolveAppearance(normalizeAppearancePreference(stored), matches);
+      assert.equal(root.dataset.appearance, expected);
+      assert.equal(root.style.colorScheme, expected);
+      assert.equal(meta.content, expected === 'dark' ? '#000000' : '#fefdf8');
+    }
+  }
+});
+
+test('设置页提供外观入口', () => {
   const settings = readFileSync(new URL('../frontend/src/pages/SettingsPage.vue', import.meta.url), 'utf8');
   assert.match(settings, /AppearanceSettings/);
 });

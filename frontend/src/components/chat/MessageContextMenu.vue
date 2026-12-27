@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
   padding: 8px;
   border: 1px solid rgba(11, 20, 26, 0.08);
   border-radius: 6px;
-  background: var(--chat-paper, #ffffff);
+  background: var(--night-paper, #ffffff);
   box-shadow: 0 2px 5px rgba(11, 20, 26, 0.16), 0 6px 18px rgba(11, 20, 26, 0.12);
 }
 
@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--chat-ink, #111b21);
+  color: var(--night-ink, #111b21);
   font: inherit;
   font-size: 14px;
   text-align: left;
@@ -141,12 +141,12 @@ onBeforeUnmount(() => {
 }
 
 .message-context-menu button.message-context-menu__danger {
-  color: #c62828;
+  color: var(--night-danger, #c62828);
 }
 
 .message-context-menu button:hover,
 .message-context-menu button:active {
-  background: #f5f6f6;
+  background: var(--night-hover, #f5f6f6);
 }
 
 .message-context-menu button:focus-visible {

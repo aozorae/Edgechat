@@ -106,7 +106,7 @@ useOverlayLifecycle({
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: max(18px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
-  background: var(--chat-paper, #ffffff);
+  background: var(--night-paper, #ffffff);
   box-shadow: 12px 0 32px rgba(11, 20, 26, 0.2);
   outline: none;
   touch-action: pan-y;
@@ -135,12 +135,12 @@ useOverlayLifecycle({
 }
 
 .mobile-navigation-drawer__identity strong {
-  color: var(--chat-ink, #111b21);
+  color: var(--night-ink, #111b21);
   font-size: 15px;
 }
 
 .mobile-navigation-drawer__identity span {
-  color: #667781;
+  color: var(--night-muted, #667781);
   font-size: 13px;
 }
 
@@ -154,7 +154,7 @@ useOverlayLifecycle({
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #54656f;
+  color: var(--night-muted, #54656f);
 }
 
 .mobile-navigation-drawer__actions {
@@ -174,7 +174,7 @@ useOverlayLifecycle({
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--chat-ink, #111b21);
+  color: var(--night-ink, #111b21);
   text-align: left;
   text-decoration: none;
   touch-action: manipulation;
@@ -183,7 +183,7 @@ useOverlayLifecycle({
 .mobile-navigation-drawer__actions button:active,
 .mobile-navigation-drawer__actions a:active,
 .mobile-navigation-drawer__close:active {
-  background: #f0f2f5;
+  background: var(--night-hover, #f0f2f5);
 }
 
 .mobile-navigation-drawer__actions button:disabled {

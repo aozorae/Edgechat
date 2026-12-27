@@ -491,9 +491,10 @@ async function changePassword() {
   gap: 16px;
   padding: 28px;
   border-radius: 24px;
-  background: var(--surface-2,
-    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(247, 250, 253, 0.68)));
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.7));
+  background: var(--night-panel,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(247, 250, 253, 0.68)),
+    rgba(255, 255, 255, 0.4));
+  border: 1px solid var(--night-glass-border, rgba(255, 255, 255, 0.7));
   box-shadow:
     0 24px 60px rgba(var(--site-brand-rgb, 91, 141, 191), 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -660,8 +661,8 @@ async function changePassword() {
   gap: 12px;
   padding: 20px;
   border-radius: 16px;
-  background: var(--glass-bg, rgba(255, 255, 255, 0.5));
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.5));
+  background: var(--night-glass-bg, rgba(255, 255, 255, 0.5));
+  border: 1px solid var(--night-glass-border, rgba(255, 255, 255, 0.5));
   box-shadow:
     0 4px 16px rgba(var(--site-brand-rgb, 91, 141, 191), 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -704,8 +705,8 @@ async function changePassword() {
   width: 100%;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid var(--chat-line, rgba(0, 0, 0, 0.08));
-  background: var(--glass-bg, rgba(255, 255, 255, 0.6));
+  border: 1px solid var(--night-line, rgba(0, 0, 0, 0.08));
+  background: var(--night-glass-bg, rgba(255, 255, 255, 0.6));
   color: var(--auth-ink, #2c4a6e);
   font-size: 14px;
   outline: none;
@@ -716,11 +717,11 @@ async function changePassword() {
 .field-compact input:focus {
   border-color: rgba(var(--site-brand-rgb, 91, 141, 191), 0.35);
   box-shadow: 0 0 0 3px rgba(var(--site-brand-rgb, 91, 141, 191), 0.08);
-  background: var(--chat-paper, rgba(255, 255, 255, 0.9));
+  background: var(--night-paper, rgba(255, 255, 255, 0.9));
 }
 
 .field-compact input::placeholder {
-  color: var(--auth-muted, rgba(107, 138, 171, 0.5));
+  color: var(--night-muted, rgba(107, 138, 171, 0.5));
   font-size: 13px;
 }
 
@@ -764,7 +765,7 @@ async function changePassword() {
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(var(--site-brand-rgb, 91, 141, 191), 0.1);
-  background: var(--glass-bg, rgba(255, 255, 255, 0.4));
+  background: var(--night-glass-bg, rgba(255, 255, 255, 0.4));
   color: var(--auth-muted, #6b8aab);
   font-size: 12px;
   font-weight: 500;
@@ -773,7 +774,7 @@ async function changePassword() {
 }
 
 .nav-link:hover {
-  background: var(--chat-hover, rgba(255, 255, 255, 0.7));
+  background: var(--night-hover, rgba(255, 255, 255, 0.7));
   border-color: rgba(var(--site-brand-rgb, 91, 141, 191), 0.2);
   color: var(--auth-ink, #2c4a6e);
   transform: translateY(-1px);
@@ -898,7 +899,7 @@ async function changePassword() {
   padding: 14px;
   border: 1px solid rgba(var(--site-brand-rgb, 91, 141, 191), 0.15);
   border-radius: 14px;
-  background: var(--glass-bg, rgba(255, 255, 255, 0.5));
+  background: var(--night-glass-bg, rgba(255, 255, 255, 0.5));
   color: var(--auth-muted, #6b8aab);
   font-size: 16px;
   font-weight: 500;
@@ -907,7 +908,7 @@ async function changePassword() {
 }
 
 .crop-cancel:hover {
-  background: var(--chat-hover, rgba(255, 255, 255, 0.8));
+  background: var(--night-hover, rgba(255, 255, 255, 0.8));
   color: var(--auth-ink, #2c4a6e);
 }
 
