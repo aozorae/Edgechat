@@ -153,7 +153,7 @@ watch(
   max-height: min(620px, calc(100dvh - 32px));
   overflow: hidden;
   border-radius: 16px;
-  background: #fff;
+  background: var(--night-paper, #fff);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
@@ -167,13 +167,13 @@ watch(
 
 .add-conversation-dialog__header h2 {
   margin: 0;
-  color: #111b21;
+  color: var(--night-ink, #111b21);
   font-size: 18px;
 }
 
 .add-conversation-dialog__header p {
   margin: 6px 0 0;
-  color: #667781;
+  color: var(--night-muted, #667781);
   font-size: 13px;
 }
 
@@ -188,14 +188,14 @@ watch(
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #54656f;
+  color: var(--night-muted, #54656f);
   cursor: pointer;
   transition: background 150ms, color 150ms;
 }
 
 .add-conversation-dialog__close:hover {
-  background: #f0f2f5;
-  color: #111b21;
+  background: var(--night-hover, #f0f2f5);
+  color: var(--night-ink, #111b21);
 }
 
 .add-conversation-dialog__choices,
@@ -211,8 +211,8 @@ watch(
   min-height: 64px;
   border: 1px solid #e8ecf0;
   border-radius: 12px;
-  background: #fff;
-  color: #111b21;
+  background: var(--night-paper, #fff);
+  color: var(--night-ink, #111b21);
   cursor: pointer;
   transition: background 150ms, border-color 150ms, box-shadow 150ms;
 }
@@ -257,7 +257,7 @@ watch(
 
 .add-conversation-choice small,
 .add-conversation-person small {
-  color: #667781;
+  color: var(--night-muted, #667781);
   font-size: 12px;
 }
 
@@ -280,7 +280,7 @@ watch(
 }
 
 .add-conversation-dialog__back:hover {
-  background: #f0f2f5;
+  background: var(--night-hover, #f0f2f5);
 }
 
 .add-conversation-dialog__list {
@@ -332,8 +332,8 @@ watch(
 }
 
 .add-conversation-dialog__empty {
-  background: #f5f7fa;
-  color: #667781;
+  background: var(--night-hover, #f5f7fa);
+  color: var(--night-muted, #667781);
 }
 
 .add-conversation-dialog__error {

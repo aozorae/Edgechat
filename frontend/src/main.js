@@ -15,8 +15,10 @@ import './styles/layout.css';
 import './styles/ui.css';
 import './styles/color-themes.css';
 import './styles/visual-effects.css';
+import './styles/appearance.css';
 import { initLiquidGlass } from './liquid-glass.ts';
 import { initVisualEffects } from './visual-effects.ts';
+import { initAppearance } from './appearance.ts';
 import { initializeI18n } from './i18n.js';
 import { parseNotificationRoomTarget, takeNotificationRoomTarget } from './notification-target.js';
 import { installChunkLoadRecovery } from './chunk-load.ts';
@@ -24,6 +26,7 @@ import { installChunkLoadRecovery } from './chunk-load.ts';
 installChunkLoadRecovery(window);
 // 挂载页面前应用偏好，避免低特效用户先看到一帧完整玻璃效果。
 const disposeVisualEffects = initVisualEffects();
+const disposeAppearance = initAppearance();
 
 // 点击通知后新打开的窗口从 URL 恢复会话；登录后聊天页也能消费这个目标。
 const isCapacitorNative = Capacitor.isNativePlatform();
@@ -63,6 +66,7 @@ initializeI18n().finally(() => {
   app.onUnmount(() => {
     disposeLiquidGlass();
     disposeVisualEffects();
+    disposeAppearance();
   });
   app.use(router);
   app.mount('#app');

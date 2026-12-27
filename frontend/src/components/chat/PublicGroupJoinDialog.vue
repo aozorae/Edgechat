@@ -100,7 +100,7 @@ useOverlayLifecycle({
   overflow-y: auto;
   padding: 32px 28px 24px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--night-paper, #ffffff);
   box-shadow: 0 20px 60px rgba(11, 20, 26, 0.18);
   text-align: center;
 }
@@ -118,13 +118,13 @@ useOverlayLifecycle({
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #667781;
+  color: var(--night-muted, #667781);
   cursor: pointer;
 }
 
 .public-group-dialog__close:hover {
-  background: #f0f2f5;
-  color: #111b21;
+  background: var(--night-hover, #f0f2f5);
+  color: var(--night-ink, #111b21);
 }
 
 .public-group-dialog__identity {
@@ -147,13 +147,13 @@ useOverlayLifecycle({
   max-width: 100%;
   margin: 0;
   overflow-wrap: anywhere;
-  color: #111b21;
+  color: var(--night-ink, #111b21);
   font-size: 20px;
 }
 
 .public-group-dialog__identity p {
   margin: 0;
-  color: #667781;
+  color: var(--night-muted, #667781);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -186,7 +186,7 @@ useOverlayLifecycle({
 .public-group-dialog__facts dd {
   margin: 0;
   overflow: hidden;
-  color: #111b21;
+  color: var(--night-ink, #111b21);
   font-size: 14px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -215,8 +215,8 @@ useOverlayLifecycle({
 
 .public-group-dialog__secondary {
   border: 1px solid #dce2e5;
-  background: #ffffff;
-  color: #111b21;
+  background: var(--night-paper, #ffffff);
+  color: var(--night-ink, #111b21);
 }
 
 .public-group-dialog__primary {

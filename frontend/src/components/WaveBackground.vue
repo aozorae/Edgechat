@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import store from '../store.js';
+import { resolvedAppearance } from '../appearance.ts';
 
 const canvasRef = ref(null);
 let rafId = null;
@@ -48,6 +49,7 @@ function readPalette() {
 }
 
 watch(() => store.site.colorTheme, readPalette, { flush: 'post' });
+watch(resolvedAppearance, readPalette, { flush: 'post' });
 
 function getColor(c1, c2, t) {
   const r = parseInt(c1.slice(1,3),16) * (1-t) + parseInt(c2.slice(1,3),16) * t;
