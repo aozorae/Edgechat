@@ -1,0 +1,127 @@
+/* 每人夜间模式：只覆盖颜色变量与少量写死浅色表面，不改变布局与交互。
+ * 顺现有变量架构（site/auth/chat/admin），苹果夜间分层：黑底、深灰面、白字，
+ * 阳光橙作强调；语义色（危险/警告/成功/在线）只提亮以保证黑底对比度。
+ * 选择器带 data-appearance，优先级高于站点配色预设，个人选择优先于站点预设。
+ */
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+
+  --site-brand: #ffa028;
+  --site-brand-hover: #ffb340;
+  --site-action-bg: linear-gradient(115deg, #ffa028, #ff8a00);
+  --site-action-hover: linear-gradient(115deg, #ffb340, #ffa028);
+  --site-action-pressed: linear-gradient(115deg, #f08c00, #e67e00);
+  --site-action-solid: #ffa028;
+  --site-action-border: rgba(255, 160, 40, 0.45);
+  --site-on-action: #1a1200;
+  --site-button-background: var(--site-action-bg);
+  --site-brand-rgb: 255, 160, 40;
+  --site-secondary-rgb: 90, 140, 200;
+  --site-background:
+    radial-gradient(circle at 12% 8%, rgba(255, 160, 40, 0.1), transparent 32%),
+    radial-gradient(circle at 88% 16%, rgba(90, 140, 200, 0.12), transparent 34%),
+    linear-gradient(180deg, #0a0a0c 0%, #000000 100%);
+  --site-link: #ffb340;
+  --site-selected: #2c2c2e;
+  --site-avatar: linear-gradient(135deg, #3a3a3c, #2c2c2e);
+  --bg: #000000;
+  --text: #f5f5f7;
+  --text-soft: #aeaeb2;
+  --warm: var(--site-brand);
+  --warm-soft: rgba(255, 160, 40, 0.16);
+  --cool: #64d2ff;
+  --cool-soft: rgba(100, 210, 255, 0.14);
+  --surface-0: #1c1c1e;
+  --surface-1: #2c2c2e;
+  --surface-2: rgba(28, 28, 30, 0.72);
+
+  --glass-bg: rgba(28, 28, 30, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --lg-base-tint: rgba(255, 255, 255, 0.04);
+  --lg-rim-light: rgba(255, 255, 255, 0.18);
+  --lg-internal-volume: inset 0 3px 15px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 12px rgba(0, 0, 0, 0.35),
+    inset 1px 0 2px rgba(255, 255, 255, 0.12);
+  --lg-drop-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+
+  --auth-canvas: #000000;
+  --auth-tide: linear-gradient(145deg, #101014 0%, #0a0a0c 55%, #000000 100%);
+  --auth-ink: #f5f5f7;
+  --auth-brand: var(--site-brand);
+  --auth-muted: #aeaeb2;
+  --auth-wave-sky: #0a0a0f;
+  --auth-wave-horizon: #10131c;
+  --auth-wave-depth-rgb: 40, 70, 110;
+  --auth-wave-0: #16324f;
+  --auth-wave-1: #142c46;
+  --auth-wave-2: #12263d;
+  --auth-wave-3: #102034;
+  --auth-wave-4: #0e1b2c;
+  --auth-wave-5: #0c1624;
+  --auth-wave-6: #0a121e;
+  --auth-wave-7: #080e17;
+  --auth-wave-8: #060a11;
+  --auth-wave-9: #04070c;
+  --auth-wave-10: #000000;
+
+  --chat-paper: #1c1c1e;
+  --chat-canvas: #000000;
+  --chat-rail: #101012;
+  --chat-hover: #1c1c1e;
+  --chat-selected: #2c2c2e;
+  --chat-pressed: #3a3a3c;
+  --chat-outgoing: #3d2c07;
+  --chat-ink: #f5f5f7;
+  --chat-muted: #aeaeb2;
+  --chat-subtle: #98989f;
+  --chat-line: #2c2c2e;
+  --chat-accent: var(--site-brand);
+  --chat-accent-hover: var(--site-brand-hover);
+  --chat-accent-pressed: #f08c00;
+  --chat-danger: #ff6961;
+  --chat-danger-soft: rgba(255, 105, 97, 0.16);
+  --chat-disabled: #2c2c2e;
+  --chat-online: #30d158;
+  --chat-scrollbar: rgba(255, 255, 255, 0.28);
+  --chat-scrim: rgba(0, 0, 0, 0.6);
+  --chat-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --chat-shadow-panel: 0 12px 36px rgba(0, 0, 0, 0.55);
+
+  --admin-workspace: #000000;
+  --admin-panel: #1c1c1e;
+  --admin-subtle: #141416;
+  --admin-active: #2c2c2e;
+  --admin-border: #2c2c2e;
+  --admin-border-strong: #3a3a3c;
+  --admin-text: #f5f5f7;
+  --admin-muted: #aeaeb2;
+  --admin-faint: #8e8e93;
+  --admin-ink: #f5f5f7;
+  --admin-ink-hover: #ffffff;
+  --admin-brand: var(--site-brand);
+  --admin-selected: #2c2c2e;
+  --admin-green-bg: rgba(255, 160, 40, 0.14);
+  --admin-green: var(--site-brand);
+  --admin-green-hover: var(--site-brand-hover);
+  --admin-focus: var(--site-brand);
+  --admin-danger: #ff6961;
+  --admin-danger-bg: rgba(255, 105, 97, 0.16);
+  --admin-warning: #ffd60a;
+  --admin-warning-bg: rgba(255, 214, 10, 0.14);
+  --admin-success: #30d158;
+  --admin-success-bg: rgba(48, 209, 88, 0.14);
+  --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --admin-shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* 写死浅色的通用控件在夜间下的兜底：只动通用元素，不逐个组件打补丁。 */
+:root[data-appearance="dark"] input,
+:root[data-appearance="dark"] textarea,
+:root[data-appearance="dark"] select {
+  color-scheme: dark;
+}
+
+:root[data-appearance="dark"] ::placeholder {
+  color: #8e8e93;
+}

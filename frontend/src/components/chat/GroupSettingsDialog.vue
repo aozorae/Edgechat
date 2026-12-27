@@ -86,8 +86,8 @@ async function openAvatarPicker() {
     max(16px, env(safe-area-inset-left));
   background: rgba(0, 0, 0, 0.4);
 }
-.room-dialog { width: min(420px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px; border-radius: 16px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); }
-.room-dialog h2 { margin: 0 0 20px; font-size: 18px; color: #111b21; }
+.room-dialog { width: min(420px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px; border-radius: 16px; background: var(--chat-paper, #fff); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); }
+.room-dialog h2 { margin: 0 0 20px; font-size: 18px; color: var(--chat-ink, #111b21); }
 .room-dialog__avatar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .room-dialog__file { display: none; }
 .room-dialog__error { margin: -12px 0 16px; color: #b42318; font-size: 13px; }
@@ -95,7 +95,7 @@ async function openAvatarPicker() {
 .room-dialog__input { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid #e8ecf0; border-radius: 8px; background: #f9fafb; font-size: 16px; }
 .room-dialog__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 .room-dialog__secondary, .room-dialog__primary { min-height: 44px; padding: 10px 20px; border-radius: 8px; cursor: pointer; touch-action: manipulation; }
-.room-dialog__secondary { border: 1px solid #e8ecf0; background: #fff; }
+.room-dialog__secondary { border: 1px solid #e8ecf0; background: var(--chat-paper, #fff); }
 .room-dialog__primary { border: 0; background: var(--site-action-bg, #008069); color: var(--site-on-action, #fff); }
 .room-dialog__primary:disabled, .room-dialog__secondary:disabled { cursor: not-allowed; opacity: 0.55; }
 .modal-fade-enter-active { transition: opacity 200ms; }

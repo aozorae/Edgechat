@@ -6,6 +6,17 @@
     <title>Edgechat</title>
     <meta name="description" content="Edgechat 团队沟通与协作空间" />
     <meta name="theme-color" content="#fefdf8" />
+    <script>
+      // 首屏前定外观，避免夜间用户先看到一帧浅色；逻辑与 src/appearance.ts 保持一致。
+      try {
+        const appearance = localStorage.getItem('edgechat.appearance');
+        const dark = appearance === 'dark' ||
+          (appearance !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.appearance = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#000000';
+      } catch { /* 存储不可用时按浅色启动，应用内仍可切换。 */ }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />

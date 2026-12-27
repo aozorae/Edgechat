@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
   padding: 8px;
   border: 1px solid rgba(11, 20, 26, 0.08);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--chat-paper, #ffffff);
   box-shadow: 0 2px 5px rgba(11, 20, 26, 0.16), 0 6px 18px rgba(11, 20, 26, 0.12);
 }
 
@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #111b21;
+  color: var(--chat-ink, #111b21);
   font: inherit;
   font-size: 14px;
   text-align: left;

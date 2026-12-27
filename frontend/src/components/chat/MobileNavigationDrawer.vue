@@ -106,7 +106,7 @@ useOverlayLifecycle({
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: max(18px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
-  background: #ffffff;
+  background: var(--chat-paper, #ffffff);
   box-shadow: 12px 0 32px rgba(11, 20, 26, 0.2);
   outline: none;
   touch-action: pan-y;
@@ -135,7 +135,7 @@ useOverlayLifecycle({
 }
 
 .mobile-navigation-drawer__identity strong {
-  color: #111b21;
+  color: var(--chat-ink, #111b21);
   font-size: 15px;
 }
 
@@ -174,7 +174,7 @@ useOverlayLifecycle({
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #111b21;
+  color: var(--chat-ink, #111b21);
   text-align: left;
   text-decoration: none;
   touch-action: manipulation;

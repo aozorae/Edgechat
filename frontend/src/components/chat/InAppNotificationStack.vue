@@ -93,7 +93,7 @@ const { t } = useI18n();
 		overflow: hidden;
 		border: 1px solid #dfe1e5;
 		border-radius: 8px;
-		background: #ffffff;
+		background: var(--chat-paper, #ffffff);
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 		pointer-events: auto;
 	}

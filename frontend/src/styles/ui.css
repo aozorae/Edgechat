@@ -19,26 +19,26 @@
   outline-offset: 2px;
 }
 .profile-bio-input { resize: vertical; min-height: 100px; font: inherit; }
-.profile-bio-help { color: #54656f; font-size: 13px; line-height: 1.5; }
+.profile-bio-help { color: var(--chat-muted, #54656f); font-size: 13px; line-height: 1.5; }
 
 .ui-surface {
   border-radius: 14px;
-  border: 1px solid #e8ecf0;
-  background: #fff;
+  border: 1px solid var(--chat-line, #e8ecf0);
+  background: var(--chat-paper, #fff);
 }
 
 .ui-surface--soft {
-  background: #f9fafb;
-  border-color: #e8ecf0;
+  background: var(--chat-hover, #f9fafb);
+  border-color: var(--chat-line, #e8ecf0);
 }
 
 .ui-surface--solid {
-  background: #fff;
-  border-color: #e8ecf0;
+  background: var(--chat-paper, #fff);
+  border-color: var(--chat-line, #e8ecf0);
 }
 
 .ui-surface--strong {
-  background: #fff;
+  background: var(--chat-paper, #fff);
   border-color: #d1d5db;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
@@ -90,7 +90,7 @@
 }
 
 .ui-button--secondary {
-  background: #fff;
+  background: var(--chat-paper, #fff);
   border: 1px solid #e8ecf0;
   color: #6b7c93;
 }
@@ -98,7 +98,7 @@
 .ui-button--secondary:hover:not(:disabled) {
   background: #f5f7fa;
   border-color: #d1d5db;
-  color: #1a2332;
+  color: var(--chat-ink, #1a2332);
 }
 
 .ui-button--ghost {
@@ -109,7 +109,7 @@
 
 .ui-button--ghost:hover:not(:disabled) {
   background: #f5f7fa;
-  color: #1a2332;
+  color: var(--chat-ink, #1a2332);
 }
 
 .ui-button--destructive {
@@ -151,9 +151,9 @@
 select.ui-input {
   width: 100%;
   border-radius: 10px;
-  border: 1px solid #e8ecf0;
-  background: #f9fafb;
-  color: #1a2332;
+  border: 1px solid var(--chat-line, #e8ecf0);
+  background: var(--chat-hover, #f9fafb);
+  color: var(--chat-ink, #1a2332);
   outline: none;
   padding: 10px 14px;
   font-size: 0.85rem;
@@ -165,12 +165,12 @@ select.ui-input {
 select.ui-input:focus {
   border-color: var(--site-brand, #3b82f6);
   box-shadow: 0 0 0 3px rgba(var(--site-brand-rgb, 59, 130, 246), 0.1);
-  background: #fff;
+  background: var(--chat-paper, #fff);
 }
 
 .ui-input::placeholder,
 .ui-textarea::placeholder {
-  color: rgba(31, 37, 33, 0.52);
+  color: var(--chat-subtle, rgba(31, 37, 33, 0.52));
 }
 
 .ui-input,

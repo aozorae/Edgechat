@@ -33,8 +33,8 @@ const reload = () => window.location.reload();
   gap: 8px;
   border: 1px solid #e8ecf0;
   border-radius: 8px;
-  background: #fff;
-  color: #111b21;
+  background: var(--chat-paper, #fff);
+  color: var(--chat-ink, #111b21);
   box-shadow: 0 4px 20px #0002;
   font: 14px/1.5 system-ui, sans-serif;
 }
