@@ -7,7 +7,7 @@ import TelegramNotificationSettings from '../components/settings/TelegramNotific
 import VisualEffectsSettings from '../components/settings/VisualEffectsSettings.vue';
 import AppearanceSettings from '../components/settings/AppearanceSettings.vue';
 import UiAvatar from '../components/ui/Avatar.vue';
-import LanguageSwitch from '../components/ui/LanguageSwitch.vue';
+import HeaderPreferences from '../components/ui/HeaderPreferences.vue';
 import { isCapacitorAndroid, pickNativeFile } from '../capacitor-platform.ts';
 import { useI18n } from '../i18n.js';
 import { BIO_MAX_LENGTH, bioLength, normalizeBio } from '../../../shared/user-profile.ts';
@@ -307,7 +307,7 @@ async function changePassword() {
           <span class="settings-kicker">{{ t('settings.profileKicker') }}</span>
         </div>
         <div class="settings-header__right">
-          <LanguageSwitch />
+          <HeaderPreferences />
           <div class="avatar-block">
             <button type="button" class="avatar-trigger" @click="openAvatarPicker" :title="t('settings.changeAvatarTitle')">
               <UiAvatar
@@ -1013,8 +1013,12 @@ async function changePassword() {
     justify-content: space-between;
   }
 
-  .avatar-compact {
-    width: 100%;
+  .avatar-hint {
+    white-space: normal;
+  }
+
+  .avatar-trigger {
+    flex-shrink: 0;
   }
 }
 

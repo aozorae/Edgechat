@@ -5,7 +5,7 @@ import api from '../api.js';
 import store from '../store.js';
 import { useCursor } from '../composables/useCursor.js';
 import { useI18n } from '../i18n.js';
-import LanguageSwitch from '../components/ui/LanguageSwitch.vue';
+import HeaderPreferences from '../components/ui/HeaderPreferences.vue';
 import { loadAuthFonts } from '../auth-fonts.js';
 
 onMounted(loadAuthFonts);
@@ -89,7 +89,7 @@ onMounted(() => {
 
 <template>
   <div class="login-page">
-    <LanguageSwitch class="login-language-switch" />
+    <HeaderPreferences class="login-language-switch" />
     <div class="login-container">
       <div class="title-group">
         <h1 class="welcome-text">{{ t('auth.welcomeBack') }}</h1>

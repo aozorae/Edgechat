@@ -59,6 +59,8 @@ export default {
   'profile.openFailed': 'Unable to open the conversation. Please retry.',
   'app.description': 'Edgechat team communication and collaboration space',
   'language.select': 'Select language',
+  'appearance.switchDark': 'Switch to dark mode',
+  'appearance.switchLight': 'Switch to light mode',
   'common.cancel': 'Cancel',
   'common.retry': 'Retry',
   'common.close': 'Close',

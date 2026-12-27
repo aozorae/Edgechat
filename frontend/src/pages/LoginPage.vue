@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import store from '../store.js';
 import { useCursor } from '../composables/useCursor.js';
 import { useI18n } from '../i18n.js';
-import LanguageSwitch from '../components/ui/LanguageSwitch.vue';
+import HeaderPreferences from '../components/ui/HeaderPreferences.vue';
 import { getStoredNativeServerOrigin, isCapacitorAndroid } from '../capacitor-platform.ts';
 import { readLoginSubmission } from '../login-submission.ts';
 import { loadAuthFonts } from '../auth-fonts.js';
@@ -68,7 +68,7 @@ async function submit(event) {
 
 <template>
   <div class="login-page">
-    <LanguageSwitch class="login-language-switch" />
+    <HeaderPreferences class="login-language-switch" />
     <div class="login-container">
       <div class="title-group">
         <h1 class="welcome-text">{{ t('auth.welcomeBack') }}</h1>
