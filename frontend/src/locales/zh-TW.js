@@ -130,6 +130,8 @@ export default {
   "profile.openFailed": "無法打開會話，請重試",
   "app.description": "Edgechat 團隊溝通與協作空間",
   "language.select": "選擇語言",
+  "appearance.switchDark": "切換至夜間模式",
+  "appearance.switchLight": "切換至淺色模式",
   "common.cancel": "取消",
   "common.retry": "重試",
   "common.close": "關閉",

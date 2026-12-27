@@ -43,6 +43,7 @@ function resetDemo() {
     class="demo-navigator"
     :class="{
       'demo-navigator--admin': route.path.startsWith('/admin'),
+      'demo-navigator--settings': route.path === '/settings',
       'demo-navigator--contacts': route.path === '/contacts'
     }"
     :aria-label="t('demo.navigation')"
@@ -184,6 +185,7 @@ function resetDemo() {
     display: none;
   }
 
+  .demo-navigator--settings,
   .demo-navigator--admin,
   .demo-navigator--contacts {
     top: auto;

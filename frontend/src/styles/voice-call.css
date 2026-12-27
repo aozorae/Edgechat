@@ -3,7 +3,8 @@
 .chat-call-mode:focus-visible { outline: 2px solid var(--chat-accent); outline-offset: 2px; }
 .chat-call-controls .chat-header__button { width: 36px; min-width: 36px; padding: 0; }
 @media (max-width: 600px) {
-  .chat-header--dm .chat-header__language-switch { display: none; }
+  /* 私聊需给通话控件留位置，保留外观快捷键，语言仍可在会话列表切换。 */
+  .chat-header--dm .language-switch-wrap { display: none; }
   .chat-header__actions .chat-header__status { display: none; }
   .chat-header__actions { gap: 2px; }
   .chat-call-mode { width: 58px; height: 40px; }
@@ -12,4 +13,8 @@
 }
 @media (max-width: 380px) {
   .chat-header--dm .profile-avatar-trigger { display: none; }
+}
+@media (max-width: 350px) {
+  /* 极窄屏仍显示完整的 P2P / TURN 文案，省下箭头宽度给联系人姓名。 */
+  .chat-call-mode { appearance: none; width: 42px; text-align: center; }
 }

@@ -153,11 +153,14 @@ test("桌面侧栏提供明确的个人设置入口并保留移动端入口", ()
 		assert.match(headerAction, /height:\s*var\(--chat-control\);/);
 	});
 
-	test("语言切换入口位于聊天页右上区域且移动端保持可达", () => {
+	test("外观和语言切换入口位于聊天页右上区域且移动端保持可达", () => {
+		const preferences = readFileSync(new URL("../frontend/src/components/ui/HeaderPreferences.vue", import.meta.url), "utf8");
+		assert.match(preferences, /appearance-toggle[\s\S]*<LanguageSwitch \/>/);
+		assert.match(mobileDrawer, /<HeaderPreferences \/>/);
 		assert.doesNotMatch(chatPage, /right-sidebar-action--language/);
-		assert.match(chatPage, /<LanguageSwitch class="chat-header__language-switch" \/>/);
-		assert.match(chatPage, /<LanguageSwitch class="chat-empty__language-switch" \/>/);
-		assert.match(chatPage, /<LanguageSwitch class="mobile-language-switch" \/>/);
+		assert.match(chatPage, /<HeaderPreferences class="chat-header__language-switch" \/>/);
+		assert.match(chatPage, /<HeaderPreferences class="chat-empty__language-switch" \/>/);
+		assert.match(chatPage, /<HeaderPreferences class="mobile-language-switch" \/>/);
 		assert.match(chatPage, /\.chat-empty__language-switch\s*{[^}]*position:\s*absolute;[^}]*right:\s*16px;/s);
 		});
 

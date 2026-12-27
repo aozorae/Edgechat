@@ -17,7 +17,7 @@ import PinnedMessageBar from '../components/chat/PinnedMessageBar.vue';
 import RoomBridgeNotice from '../components/chat/RoomBridgeNotice.vue';
 import PublicGroupDiscovery from '../components/chat/PublicGroupDiscovery.vue';
 import UiAvatar from '../components/ui/Avatar.vue';
-import LanguageSwitch from '../components/ui/LanguageSwitch.vue';
+import HeaderPreferences from '../components/ui/HeaderPreferences.vue';
 import { useActiveRoom } from '../composables/useActiveRoom.js';
 import { useBrowserNotifications } from '../composables/useBrowserNotifications.js';
 import { useChatRoom } from '../composables/useChatRoom.js';
@@ -660,7 +660,7 @@ watch(
                 <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
               </svg>
             </button>
-            <LanguageSwitch class="mobile-language-switch" />
+            <HeaderPreferences class="mobile-language-switch" />
           </div>
         </div>
 
@@ -788,7 +788,7 @@ watch(
               <Settings :size="19" aria-hidden="true" />
               <span>{{ t('chat.groupSettings') }}</span>
             </button>
-            <LanguageSwitch class="chat-header__language-switch" />
+            <HeaderPreferences class="chat-header__language-switch" />
           </div>
         </header>
 
@@ -861,7 +861,7 @@ watch(
       </template>
 
       <div v-else class="chat-empty">
-        <LanguageSwitch class="chat-empty__language-switch" />
+        <HeaderPreferences class="chat-empty__language-switch" />
         <div class="empty-content">
           <div class="empty-brand">
             <MessageCircle :size="36" :stroke-width="1.5" aria-hidden="true" />
@@ -1311,15 +1311,6 @@ watch(
   flex-shrink: 0;
 }
 
-.chat-header__language-switch {
-  width: var(--chat-control);
-  min-width: var(--chat-control);
-  height: var(--chat-control);
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
 .chat-header__button {
   display: inline-flex;
   align-items: center;
@@ -1629,7 +1620,7 @@ watch(
   }
 
   .mobile-language-switch {
-    display: inline-grid;
+    display: inline-flex;
   }
 
   .chat-header {
@@ -1693,12 +1684,7 @@ watch(
   }
 
   .chat-header__language-switch {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
+    gap: 2px;
   }
 
   .chat-messages {
@@ -1727,16 +1713,19 @@ watch(
   }
 }
 
+@media (max-width: 424px) {
+  /* 只压缩偏好按钮和间距，返回、成员管理等主要操作保留 44px 触控区。 */
+  .chat-header {
+    --preference-width: 38px;
+    gap: 4px;
+  }
+}
+
 @media (max-width: 380px) {
   .chat-header__avatar,
   .chat-header__status {
     display: none;
   }
-
-  .chat-header {
-    gap: 4px;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
