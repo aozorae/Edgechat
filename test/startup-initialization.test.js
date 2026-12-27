@@ -62,7 +62,7 @@ test('the entry point mounts the application while authentication is still pendi
     initializeI18n: () => Promise.resolve(),
     store: { initialize() { calls.push('initialize'); return new Promise(() => {}); } },
     createApp: () => ({ onUnmount() {}, use() { calls.push('router'); }, mount() { calls.push('mount'); } }),
-    installCapacitorIntegration() {}, initLiquidGlass() {}, initVisualEffects() {}
+    installCapacitorIntegration() {}, initLiquidGlass() {}, initVisualEffects: () => () => {}, initAppearance: () => () => {}
   });
   await flush();
   assert.deepEqual(calls, ['initialize', 'router', 'mount']);

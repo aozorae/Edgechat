@@ -93,7 +93,7 @@ const { t } = useI18n();
 		overflow: hidden;
 		border: 1px solid #dfe1e5;
 		border-radius: 8px;
-		background: #ffffff;
+		background: var(--night-paper, #ffffff);
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 		pointer-events: auto;
 	}
@@ -111,13 +111,13 @@ const { t } = useI18n();
 		padding: 10px 0 10px 12px;
 		border: 0;
 		background: transparent;
-		color: #1c1d22;
+		color: var(--night-ink, #1c1d22);
 		text-align: left;
 		cursor: pointer;
 	}
 
 	.in-app-notification__content:hover {
-		background: #f4f4f5;
+		background: var(--night-hover, #f4f4f5);
 	}
 
 	.in-app-notification__content:focus-visible,
@@ -166,7 +166,7 @@ const { t } = useI18n();
 	.in-app-notification__preview {
 	display: -webkit-box;
 	overflow: hidden;
-		color: #707579;
+		color: var(--night-muted, #707579);
 	font-size: 13px;
 	line-height: 1.4;
 	overflow-wrap: anywhere;
@@ -190,8 +190,8 @@ const { t } = useI18n();
 }
 
 	.in-app-notification__dismiss:hover {
-		background: #f4f4f5;
-		color: #1c1d22;
+		background: var(--night-hover, #f4f4f5);
+		color: var(--night-ink, #1c1d22);
 }
 
 .in-app-notification-enter-active,
